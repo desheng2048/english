@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英语学习助手 - 单词资源库 · 闯关 · 精品作文</title>
+  <link rel="preconnect" href="https://fonts.googleapis.cn" />
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+  <link href="https://fonts.googleapis.cn/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== CSS Reset & Base ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #6366F1;
+      --primary-dark: #3730A3;
+      --accent: #F59E0B;
+      --accent-light: #FBBF24;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --text-secondary: #64748B;
+      --text-light: #94A3B8;
+      --border: #E2E8F0;
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --error: #EF4444;
+      --error-light: #FEE2E2;
+      --sidebar-width: 260px;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* ========== Sidebar ========== */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 28px 0;
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition);
+    }
+    .sidebar-brand {
+      padding: 0 24px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 12px;
+    }
+    .sidebar-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-brand p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+    }
+    .sidebar-nav { flex: 1; padding: 8px 12px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 4px;
+      user-select: none;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-item.active {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-icon { font-size: 1.25rem; width: 28px; text-align: center; flex-shrink: 0; }
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ========== Main Content ========== */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      min-height: 100vh;
+      padding: 32px 40px;
+      transition: margin var(--transition);
+    }
+    .page { display: none; animation: fadeIn 0.35s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header { margin-bottom: 28px; }
+    .page-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .page-header p { color: var(--text-secondary); margin-top: 4px; font-size: 0.95rem; }
+
+    /* ========== Cards ========== */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    /* ========== Word Library ========== */
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-input-wrap .icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: var(--card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .category-tab {
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      user-select: none;
+    }
+    .category-tab:hover { border-color: var(--primary-light); color: var(--primary); }
+    .category-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .category-tab.active .cat-count { background: rgba(255,255,255,0.25); color: #fff; }
+    .cat-count {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .word-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .word-grid-header {
+      display: grid;
+      grid-template-columns: 48px 170px 150px 1fr 64px;
+      align-items: center;
+      padding: 12px 0;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: rgba(255,255,255,0.92);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .word-grid-header > span {
+      padding: 0 12px;
+    }
+    .word-card {
+      display: grid;
+      grid-template-columns: 48px 170px 150px 1fr 64px;
+      align-items: center;
+      padding: 0;
+      border-bottom: 1px solid #F1F5F9;
+      transition: background var(--transition);
+      cursor: default;
+      min-height: 48px;
+    }
+    .word-card:last-child { border-bottom: none; }
+    .word-card:nth-child(even) { background: #F8FAFC; }
+    .word-card:nth-child(odd) { background: #fff; }
+    .word-card:hover { background: #EEF2FF; }
+    .word-card > div,
+    .word-card > span {
+      padding: 12px;
+    }
+    .word-card .word-idx {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-align: center;
+      padding: 12px 8px;
+    }
+    .word-card .word-en {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .word-card .word-phonetic {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .word-card .word-cn {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .word-card .word-example {
+      display: none;
+    }
+    .word-card .word-tag {
+      display: inline-block;
+      padding: 3px 0;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
+      width: 44px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .word-grid-header {
+        grid-template-columns: 36px 1fr 64px;
+      }
+      .word-grid-header .hide-mobile { display: none; }
+      .word-card {
+        grid-template-columns: 36px 1fr 64px;
+        min-height: auto;
+        padding: 0;
+      }
+      .word-card .word-idx {
+        grid-row: 1 / 3;
+        align-self: center;
+      }
+      .word-card .word-en {
+        padding-bottom: 2px;
+      }
+      .word-card .word-phonetic {
+        display: none;
+      }
+      .word-card .word-cn {
+        font-size: 0.78rem;
+        padding-top: 0;
+        padding-bottom: 10px;
+        color: var(--text-light);
+      }
+      .word-card .word-tag {
+        grid-row: 1 / 3;
+        align-self: center;
+      }
+    }
+    .word-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-card .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ========== Challenge ========== */
+    .challenge-setup {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .grade-section { margin-bottom: 24px; }
+    .grade-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .grade-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grade-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid #E2E8F0;
+      background: white;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .grade-tab:hover { border-color: #CBD5E1; background: #F8FAFC; }
+    .grade-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .grade-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .grade-count {
+      font-size: 0.75rem;
+      background: #E2E8F0;
+      color: var(--text-secondary);
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .grade-tab.active .grade-count {
+      background: var(--primary);
+      color: white;
+    }
+    .mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .mode-card {
+      padding: 28px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .mode-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .mode-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+    .mode-card .mode-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .mode-card .mode-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .mode-card .mode-desc { font-size: 0.82rem; color: var(--text-secondary); }
+    .mode-card .mode-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .mode-card.easy .mode-badge { background: var(--success-light); color: var(--success); }
+    .mode-card.hard .mode-badge { background: var(--error-light); color: var(--error); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: rgba(79,70,229,0.06); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-light); }
+
+    /* Quiz Area */
+    .quiz-area { max-width: 680px; margin: 0 auto; }
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 8px;
+      transition: width 0.5s ease;
+    }
+    .progress-text { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+    .quiz-card { padding: 36px; text-align: center; }
+    .quiz-word {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .quiz-phonetic { font-size: 1rem; color: var(--primary); margin-bottom: 8px; }
+    .quiz-hint { font-size: 0.88rem; color: var(--text-light); margin-bottom: 28px; }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .quiz-option {
+      padding: 14px 20px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      background: var(--card);
+      text-align: left;
+    }
+    .quiz-option:hover { border-color: var(--primary-light); background: rgba(79,70,229,0.03); }
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065F46;
+    }
+    .quiz-option.wrong {
+      border-color: var(--error);
+      background: var(--error-light);
+      color: #991B1B;
+    }
+    .quiz-option.disabled { pointer-events: none; }
+
+    /* Result */
+    .result-area { text-align: center; padding: 48px 24px; }
+    .result-icon { font-size: 4rem; margin-bottom: 16px; }
+    .result-score { font-size: 3rem; font-weight: 800; color: var(--primary); }
+    .result-label { font-size: 1rem; color: var(--text-secondary); margin-bottom: 24px; }
+    .result-details {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .result-detail { text-align: center; }
+    .result-detail .num { font-size: 1.5rem; font-weight: 700; }
+    .result-detail .label { font-size: 0.8rem; color: var(--text-secondary); }
+    .result-detail.correct .num { color: var(--success); }
+    .result-detail.wrong .num { color: var(--error); }
+
+    /* ========== Essay ========== */
+    .essay-list { display: grid; gap: 20px; }
+    .essay-card {
+      padding: 24px 28px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .essay-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .essay-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .essay-level {
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .essay-topic { font-size: 0.78rem; color: var(--text-light); }
+    .essay-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .essay-preview { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+    .essay-words { font-size: 0.78rem; color: var(--text-light); margin-top: 10px; }
+
+    /* Essay Detail */
+    .essay-detail { max-width: 760px; margin: 0 auto; }
+    .essay-detail-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .essay-detail-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .essay-detail-body {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .essay-detail-body p { margin-bottom: 16px; }
+    .essay-vocab-list { margin-top: 32px; }
+    .essay-vocab-list h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .vocab-item {
+      padding: 14px 16px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .vocab-item .v-word { font-weight: 700; font-size: 0.95rem; }
+    .vocab-item .v-meaning { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      margin-bottom: 20px;
+      padding: 6px 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+    .back-btn:hover { color: var(--primary-dark); }
+
+    /* ========== Mobile Toggle ========== */
+    .mobile-toggle {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 200;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 90;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-content { margin-left: 0; padding: 24px 16px; padding-top: 68px; }
+      .mobile-toggle { display: flex; }
+      .mode-cards { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .word-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========== Scrollbar ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
+
+    /* ========== Utility ========== */
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .gap-3 { gap: 12px; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h1>&#128218; EnglishHub</h1>
+    <p>your daily English companion</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-page="library" onclick="switchPage('library')">
+      <span class="nav-icon">&#128214;</span>
+      <span>单词资源库</span>
+    </div>
+    <div class="nav-item" data-page="challenge" onclick="switchPage('challenge')">
+      <span class="nav-icon">&#127919;</span>
+      <span>单词闯关</span>
+    </div>
+    <div class="nav-item" data-page="essay" onclick="switchPage('essay')">
+      <span class="nav-icon">&#9997;&#65039;</span>
+      <span>精品英文作文</span>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    &copy; 2025 EnglishHub &middot; Keep Learning
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- ==================== PAGE: Word Library ==================== -->
+  <div class="page active" id="page-library">
+    <div class="page-header">
+      <h2>&#128214; 单词资源库</h2>
+      <p>精选高频词汇，分类学习，点击卡片查看详情</p>
+    </div>
+
+    <div class="word-stats" id="wordStats"></div>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="icon">&#128269;</span>
+        <input type="text" class="search-input" id="wordSearch" placeholder="搜索单词或中文释义..." oninput="filterWords()" />
+      </div>
+    </div>
+
+    <div class="category-tabs" id="categoryTabs"></div>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+
+  <!-- ==================== PAGE: Challenge ==================== -->
+  <div class="page" id="page-challenge">
+    <div class="page-header">
+      <h2>&#127919; 单词闯关</h2>
+      <p>选择难度，开始挑战，看看你能答对多少</p>
+    </div>
+
+    <!-- Setup -->
+    <div class="challenge-setup" id="challengeSetup">
+      <div class="grade-section">
+        <div class="grade-label">选择年级</div>
+        <div class="grade-tabs" id="quizGradeTabs">
+          <div class="grade-tab active" data-grade="小学" onclick="selectQuizGrade('小学')">
+            <span class="grade-dot" style="background:#10B981"></span>小学 (1-6年级)
+            <span class="grade-count" id="quizCount-小学"></span>
+          </div>
+          <div class="grade-tab" data-grade="初中" onclick="selectQuizGrade('初中')">
+            <span class="grade-dot" style="background:#F59E0B"></span>初中 (7-9年级)
+            <span class="grade-count" id="quizCount-初中"></span>
+          </div>
+          <div class="grade-tab" data-grade="高中" onclick="selectQuizGrade('高中')">
+            <span class="grade-dot" style="background:#EF4444"></span>高中 (1-3年级)
+            <span class="grade-count" id="quizCount-高中"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mode-cards">
+        <div class="mode-card card easy selected" onclick="selectMode('easy')">
+          <div class="mode-icon">&#127793;</div>
+          <div class="mode-name">英译中</div>
+          <div class="mode-desc">看英文选中文<br/>四选一</div>
+          <span class="mode-badge">10 题</span>
+        </div>
+        <div class="mode-card card hard" onclick="selectMode('hard')">
+          <div class="mode-icon">&#128293;</div>
+          <div class="mode-name">中译英</div>
+          <div class="mode-desc">看中文选英文<br/>四选一</div>
+          <span class="mode-badge">10 题</span>
+        </div>
+      </div>
+      <div class="text-center">
+        <button class="btn btn-primary" onclick="startChallenge()" style="padding: 14px 48px; font-size: 1.05rem;">
+          &#9654;&#65039; 开始闯关
+        </button>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz-area" id="quizArea" style="display:none;">
+      <div class="quiz-progress">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <span class="progress-text" id="progressText">0 / 10</span>
+      </div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </div>
+
+    <!-- Result -->
+    <div class="quiz-area" id="resultArea" style="display:none;">
+      <div class="card result-area" id="resultContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE: Essay ==================== -->
+  <div class="page" id="page-essay">
+    <div class="page-header">
+      <h2>&#9997;&#65039; 精品英文作文</h2>
+      <p>按年级精选范文，学习地道表达与写作技巧</p>
+    </div>
+    <div class="grade-section" style="margin-bottom:20px;">
+      <div class="grade-tabs" id="essayGradeTabs">
+        <div class="grade-tab active" data-grade="全部" onclick="selectEssayGrade('全部')">全部</div>
+        <div class="grade-tab" data-grade="小学" onclick="selectEssayGrade('小学')">
+          <span class="grade-dot" style="background:#10B981"></span>小学
+        </div>
+        <div class="grade-tab" data-grade="初中" onclick="selectEssayGrade('初中')">
+          <span class="grade-dot" style="background:#F59E0B"></span>初中
+        </div>
+        <div class="grade-tab" data-grade="高中" onclick="selectEssayGrade('高中')">
+          <span class="grade-dot" style="background:#EF4444"></span>高中
+        </div>
+      </div>
+    </div>
+    <div class="essay-list" id="essayList"></div>
+    <div class="essay-detail" id="essayDetail" style="display:none;"></div>
+  </div>
+
+</div>
+
+<script>
+/* ================================================================
+   DATA
+   ================================================================ */
+
+// ---------- Word Library ----------
+const WORDS = [
+  // ========== 小学 (1-6年级) 初级 ==========
+  { word: "apple", phonetic: "/ˈæpl/", cn: "n. 苹果", example: "I eat an apple every day.", category: "小学", tag: "高频" },
+  { word: "happy", phonetic: "/ˈhæpi/", cn: "adj. 快乐的；高兴的", example: "She feels happy today.", category: "小学", tag: "高频" },
+  { word: "beautiful", phonetic: "/ˈbjuːtɪfl/", cn: "adj. 美丽的", example: "What a beautiful flower!", category: "小学", tag: "高频" },
+  { word: "family", phonetic: "/ˈfæmɪli/", cn: "n. 家庭；家人", example: "I love my family.", category: "小学", tag: "高频" },
+  { word: "school", phonetic: "/skuːl/", cn: "n. 学校", example: "I walk to school every morning.", category: "小学", tag: "高频" },
+  { word: "friend", phonetic: "/frend/", cn: "n. 朋友", example: "She is my best friend.", category: "小学", tag: "高频" },
+  { word: "teacher", phonetic: "/ˈtiːtʃə/", cn: "n. 老师", example: "Our teacher is very kind.", category: "小学", tag: "高频" },
+  { word: "water", phonetic: "/ˈwɔːtə/", cn: "n. 水", example: "Please give me a glass of water.", category: "小学", tag: "高频" },
+  { word: "morning", phonetic: "/ˈmɔːnɪŋ/", cn: "n. 早晨；上午", example: "Good morning, everyone!", category: "小学", tag: "" },
+  { word: "animal", phonetic: "/ˈænɪml/", cn: "n. 动物", example: "I like animals very much.", category: "小学", tag: "" },
+  { word: "colour", phonetic: "/ˈkʌlə/", cn: "n. 颜色", example: "What is your favourite colour?", category: "小学", tag: "" },
+  { word: "weather", phonetic: "/ˈweðə/", cn: "n. 天气", example: "The weather is nice today.", category: "小学", tag: "" },
+  { word: "kitchen", phonetic: "/ˈkɪtʃɪn/", cn: "n. 厨房", example: "Mum is cooking in the kitchen.", category: "小学", tag: "" },
+  { word: "garden", phonetic: "/ˈɡɑːdn/", cn: "n. 花园", example: "There are many flowers in the garden.", category: "小学", tag: "" },
+  { word: "library", phonetic: "/ˈlaɪbrəri/", cn: "n. 图书馆", example: "I borrow books from the library.", category: "小学", tag: "" },
+  { word: "holiday", phonetic: "/ˈhɒlədeɪ/", cn: "n. 假日；假期", example: "We went to the beach on holiday.", category: "小学", tag: "" },
+  { word: "breakfast", phonetic: "/ˈbrekfəst/", cn: "n. 早餐", example: "I have breakfast at seven o'clock.", category: "小学", tag: "" },
+  { word: "exercise", phonetic: "/ˈeksəsaɪz/", cn: "n. 运动；练习", example: "Daily exercise keeps you healthy.", category: "小学", tag: "" },
+  { word: "important", phonetic: "/ɪmˈpɔːtnt/", cn: "adj. 重要的", example: "Health is very important.", category: "小学", tag: "高频" },
+  { word: "different", phonetic: "/ˈdɪfrənt/", cn: "adj. 不同的", example: "We have different hobbies.", category: "小学", tag: "高频" },
+  { word: "together", phonetic: "/təˈɡeðə/", cn: "adv. 一起", example: "Let's play together.", category: "小学", tag: "" },
+  { word: "sometimes", phonetic: "/ˈsʌmtaɪmz/", cn: "adv. 有时", example: "I sometimes walk to school.", category: "小学", tag: "" },
+  { word: "promise", phonetic: "/ˈprɒmɪs/", cn: "v./n. 承诺；保证", example: "I promise I will be there on time.", category: "小学", tag: "" },
+  { word: "polite", phonetic: "/pəˈlaɪt/", cn: "adj. 有礼貌的", example: "He is always polite to everyone.", category: "小学", tag: "" },
+  { word: "curious", phonetic: "/ˈkjʊəriəs/", cn: "adj. 好奇的", example: "Children are naturally curious about the world.", category: "小学", tag: "" },
+  { word: "gentle", phonetic: "/ˈdʒentl/", cn: "adj. 温柔的；温和的", example: "She has a gentle voice.", category: "小学", tag: "" },
+  { word: "delicious", phonetic: "/dɪˈlɪʃəs/", cn: "adj. 美味的", example: "The cake is delicious.", category: "小学", tag: "" },
+  { word: "excited", phonetic: "/ɪkˈsaɪtɪd/", cn: "adj. 兴奋的", example: "The children were excited about the trip.", category: "小学", tag: "" },
+  { word: "surprise", phonetic: "/səˈpraɪz/", cn: "n./v. 惊喜；使惊讶", example: "What a nice surprise!", category: "小学", tag: "" },
+  { word: "remember", phonetic: "/rɪˈmembə/", cn: "v. 记得；记住", example: "I remember her name.", category: "小学", tag: "高频" },
+  { word: "popular", phonetic: "/ˈpɒpjələ/", cn: "adj. 受欢迎的", example: "This song is very popular.", category: "小学", tag: "" },
+  { word: "mountain", phonetic: "/ˈmaʊntɪn/", cn: "n. 山；山脉", example: "We climbed the mountain last weekend.", category: "小学", tag: "" },
+  { word: "island", phonetic: "/ˈaɪlənd/", cn: "n. 岛屿", example: "The island is surrounded by the sea.", category: "小学", tag: "" },
+  { word: "village", phonetic: "/ˈvɪlɪdʒ/", cn: "n. 村庄", example: "My grandparents live in a small village.", category: "小学", tag: "" },
+  { word: "passport", phonetic: "/ˈpɑːspɔːt/", cn: "n. 护照", example: "Make sure your passport is valid for six months.", category: "小学", tag: "" },
+  { word: "souvenir", phonetic: "/ˌsuːvəˈnɪə/", cn: "n. 纪念品", example: "I bought a souvenir for each family member.", category: "小学", tag: "" },
+  { word: "luggage", phonetic: "/ˈlʌɡɪdʒ/", cn: "n. 行李", example: "Please collect your luggage at the carousel.", category: "小学", tag: "" },
+  { word: "umbrella", phonetic: "/ʌmˈbrelə/", cn: "n. 雨伞", example: "Take an umbrella, it might rain.", category: "小学", tag: "" },
+  { word: "calendar", phonetic: "/ˈkælɪndə/", cn: "n. 日历", example: "Mark the date on the calendar.", category: "小学", tag: "" },
+  { word: "sandwich", phonetic: "/ˈsænwɪdʒ/", cn: "n. 三明治", example: "I had a sandwich for lunch.", category: "小学", tag: "" },
+
+  // ========== 初中 (7-9年级) 中级 ==========
+  { word: "appreciate", phonetic: "/əˈpriːʃieɪt/", cn: "v. 感激；欣赏", example: "I really appreciate your help.", category: "初中", tag: "高频" },
+  { word: "convenient", phonetic: "/kənˈviːniənt/", cn: "adj. 方便的；便利的", example: "Is it convenient for you to meet tomorrow?", category: "初中", tag: "高频" },
+  { word: "recommend", phonetic: "/ˌrekəˈmend/", cn: "v. 推荐；建议", example: "I highly recommend this book.", category: "初中", tag: "高频" },
+  { word: "apologize", phonetic: "/əˈpɒlədʒaɪz/", cn: "v. 道歉", example: "I apologize for the inconvenience.", category: "初中", tag: "" },
+  { word: "grateful", phonetic: "/ˈɡreɪtfl/", cn: "adj. 感激的；感谢的", example: "I'm grateful for your support.", category: "初中", tag: "" },
+  { word: "enthusiasm", phonetic: "/ɪnˈθjuːziæzəm/", cn: "n. 热情；热忱", example: "She showed great enthusiasm for the project.", category: "初中", tag: "" },
+  { word: "introduce", phonetic: "/ˌɪntrəˈdjuːs/", cn: "v. 介绍；引进", example: "Let me introduce myself.", category: "初中", tag: "高频" },
+  { word: "conversation", phonetic: "/ˌkɒnvəˈseɪʃn/", cn: "n. 对话；交谈", example: "We had an interesting conversation.", category: "初中", tag: "" },
+  { word: "invitation", phonetic: "/ˌɪnvɪˈteɪʃn/", cn: "n. 邀请；请柬", example: "Thank you for the kind invitation.", category: "初中", tag: "" },
+  { word: "generous", phonetic: "/ˈdʒenərəs/", cn: "adj. 慷慨的；大方的", example: "She is very generous with her time.", category: "初中", tag: "" },
+  { word: "sincere", phonetic: "/sɪnˈsɪə/", cn: "adj. 真诚的；诚恳的", example: "I offer my sincere apologies.", category: "初中", tag: "" },
+  { word: "confident", phonetic: "/ˈkɒnfɪdənt/", cn: "adj. 自信的；确信的", example: "She felt confident about the presentation.", category: "初中", tag: "高频" },
+  { word: "anxious", phonetic: "/ˈæŋkʃəs/", cn: "adj. 焦虑的；渴望的", example: "He felt anxious about the exam results.", category: "初中", tag: "高频" },
+  { word: "optimistic", phonetic: "/ˌɒptɪˈmɪstɪk/", cn: "adj. 乐观的", example: "I'm optimistic about the future.", category: "初中", tag: "高频" },
+  { word: "determined", phonetic: "/dɪˈtɜːmɪnd/", cn: "adj. 坚定的；有决心的", example: "She is determined to succeed.", category: "初中", tag: "" },
+  { word: "embarrassed", phonetic: "/ɪmˈbærəst/", cn: "adj. 尴尬的；窘迫的", example: "He was embarrassed by his mistake.", category: "初中", tag: "" },
+  { word: "relieved", phonetic: "/rɪˈliːvd/", cn: "adj. 释然的；宽慰的", example: "I was relieved to hear the good news.", category: "初中", tag: "" },
+  { word: "jealous", phonetic: "/ˈdʒeləs/", cn: "adj. 嫉妒的；羡慕的", example: "She was jealous of her sister's success.", category: "初中", tag: "" },
+  { word: "analyze", phonetic: "/ˈænəlaɪz/", cn: "v. 分析", example: "We need to analyze the data carefully.", category: "初中", tag: "高频" },
+  { word: "evidence", phonetic: "/ˈevɪdəns/", cn: "n. 证据；证明", example: "There is strong evidence to support this claim.", category: "初中", tag: "高频" },
+  { word: "theory", phonetic: "/ˈθɪəri/", cn: "n. 理论；学说", example: "Darwin's theory of evolution changed biology.", category: "初中", tag: "" },
+  { word: "conclusion", phonetic: "/kənˈkluːʒn/", cn: "n. 结论", example: "The conclusion of the study was surprising.", category: "初中", tag: "" },
+  { word: "objective", phonetic: "/əbˈdʒektɪv/", cn: "n. 目标 adj. 客观的", example: "The objective of this research is clear.", category: "初中", tag: "" },
+  { word: "efficient", phonetic: "/ɪˈfɪʃnt/", cn: "adj. 高效的", example: "She is a very efficient worker.", category: "初中", tag: "" },
+  { word: "strategy", phonetic: "/ˈstrætədʒi/", cn: "n. 策略；战略", example: "We need a new marketing strategy.", category: "初中", tag: "" },
+  { word: "productive", phonetic: "/prəˈdʌktɪv/", cn: "adj. 富有成效的", example: "We had a productive meeting today.", category: "初中", tag: "" },
+  { word: "innovation", phonetic: "/ˌɪnəˈveɪʃn/", cn: "n. 创新", example: "Innovation drives economic growth.", category: "初中", tag: "" },
+  { word: "deadline", phonetic: "/ˈdedlaɪn/", cn: "n. 截止日期", example: "The deadline for submission is Friday.", category: "初中", tag: "高频" },
+  { word: "sustainable", phonetic: "/səˈsteɪnəbl/", cn: "adj. 可持续的", example: "We need sustainable energy sources.", category: "初中", tag: "高频" },
+  { word: "ecosystem", phonetic: "/ˈiːkəʊsɪstəm/", cn: "n. 生态系统", example: "The ocean ecosystem is incredibly diverse.", category: "初中", tag: "高频" },
+  { word: "atmosphere", phonetic: "/ˈætməsfɪə/", cn: "n. 大气层；气氛", example: "The atmosphere protects us from harmful radiation.", category: "初中", tag: "" },
+  { word: "habitat", phonetic: "/ˈhæbɪtæt/", cn: "n. 栖息地", example: "The forest is home to many animals' natural habitat.", category: "初中", tag: "" },
+  { word: "emission", phonetic: "/ɪˈmɪʃn/", cn: "n. 排放；排放物", example: "Carbon emissions must be reduced significantly.", category: "初中", tag: "高频" },
+  { word: "conservation", phonetic: "/ˌkɒnsəˈveɪʃn/", cn: "n. 保护；保存", example: "Wildlife conservation is crucial.", category: "初中", tag: "" },
+  { word: "renewable", phonetic: "/rɪˈnjuːəbl/", cn: "adj. 可再生的", example: "Solar power is a renewable energy source.", category: "初中", tag: "" },
+  { word: "nutrition", phonetic: "/njuːˈtrɪʃn/", cn: "n. 营养", example: "Good nutrition is essential for health.", category: "初中", tag: "高频" },
+  { word: "symptom", phonetic: "/ˈsɪmptəm/", cn: "n. 症状", example: "Common symptoms include fever and cough.", category: "初中", tag: "高频" },
+  { word: "immune", phonetic: "/ɪˈmjuːn/", cn: "adj. 免疫的", example: "Exercise can boost your immune system.", category: "初中", tag: "" },
+  { word: "endurance", phonetic: "/ɪnˈdjʊərəns/", cn: "n. 耐力；持久力", example: "Running builds physical endurance.", category: "初中", tag: "" },
+  { word: "allergic", phonetic: "/əˈlɜːdʒɪk/", cn: "adj. 过敏的", example: "She is allergic to peanuts.", category: "初中", tag: "" },
+  { word: "assignment", phonetic: "/əˈsaɪnmənt/", cn: "n. 作业；任务", example: "The assignment is due next Monday.", category: "初中", tag: "" },
+  { word: "discipline", phonetic: "/ˈdɪsəplɪn/", cn: "n. 纪律；学科", example: "Self-discipline is key to success.", category: "初中", tag: "高频" },
+  { word: "semester", phonetic: "/sɪˈmestə/", cn: "n. 学期", example: "The new semester starts in September.", category: "初中", tag: "" },
+  { word: "destination", phonetic: "/ˌdestɪˈneɪʃn/", cn: "n. 目的地", example: "Paris is a popular tourist destination.", category: "初中", tag: "高频" },
+  { word: "accommodation", phonetic: "/əˌkɒməˈdeɪʃn/", cn: "n. 住宿", example: "We booked accommodation near the beach.", category: "初中", tag: "高频" },
+  { word: "departure", phonetic: "/dɪˈpɑːtʃə/", cn: "n. 出发；离开", example: "The departure time is 8:00 AM.", category: "初中", tag: "" },
+  { word: "commute", phonetic: "/kəˈmjuːt/", cn: "v./n. 通勤", example: "She commutes to work by train every day.", category: "初中", tag: "" },
+  { word: "transit", phonetic: "/ˈtrænzɪt/", cn: "n. 运输；过境", example: "The goods are in transit to the warehouse.", category: "初中", tag: "" },
+  { word: "database", phonetic: "/ˈdeɪtəbeɪs/", cn: "n. 数据库", example: "All records are stored in a secure database.", category: "初中", tag: "" },
+  { word: "interface", phonetic: "/ˈɪntəfeɪs/", cn: "n. 界面；接口", example: "The user interface is clean and intuitive.", category: "初中", tag: "高频" },
+  { word: "compatible", phonetic: "/kəmˈpætəbl/", cn: "adj. 兼容的", example: "This software is compatible with all devices.", category: "初中", tag: "" },
+  { word: "tolerance", phonetic: "/ˈtɒlərəns/", cn: "n. 宽容；忍耐", example: "We should show tolerance towards others.", category: "初中", tag: "" },
+  { word: "sympathy", phonetic: "/ˈsɪmpəθi/", cn: "n. 同情；支持", example: "I have great sympathy for the victims.", category: "初中", tag: "" },
+  { word: "phenomenon", phonetic: "/fɪˈnɒmɪnən/", cn: "n. 现象", example: "This is a common natural phenomenon.", category: "初中", tag: "" },
+  { word: "drought", phonetic: "/draʊt/", cn: "n. 干旱", example: "The drought lasted for three months.", category: "初中", tag: "" },
+  { word: "fossil", phonetic: "/ˈfɒsl/", cn: "n. 化石 adj. 化石的", example: "Scientists discovered a rare fossil in the rock.", category: "初中", tag: "" },
+  { word: "wellness", phonetic: "/ˈwelnəs/", cn: "n. 健康；保健", example: "The company promotes employee wellness programs.", category: "初中", tag: "" },
+  { word: "acquire", phonetic: "/əˈkwaɪə/", cn: "v. 获得；习得", example: "Children acquire language naturally.", category: "初中", tag: "高频" },
+  { word: "enroll", phonetic: "/ɪnˈrəʊl/", cn: "v. 注册；入学", example: "He enrolled in an advanced English course.", category: "初中", tag: "" },
+  { word: "excursion", phonetic: "/ɪkˈskɜːʃn/", cn: "n. 短途旅行；远足", example: "We went on a day excursion to the mountains.", category: "初中", tag: "" },
+
+  // ========== 高中 (1-3年级) 高级 ==========
+  { word: "hypothesis", phonetic: "/haɪˈpɒθəsɪs/", cn: "n. 假说；假设", example: "The hypothesis was confirmed by experiments.", category: "高中", tag: "高频" },
+  { word: "significant", phonetic: "/sɪɡˈnɪfɪkənt/", cn: "adj. 重大的；显著的", example: "There was a significant improvement.", category: "高中", tag: "高频" },
+  { word: "methodology", phonetic: "/ˌmeθəˈdɒlədʒi/", cn: "n. 方法论", example: "The methodology used in this study is rigorous.", category: "高中", tag: "" },
+  { word: "empirical", phonetic: "/ɪmˈpɪrɪkl/", cn: "adj. 经验的；实证的", example: "Empirical evidence supports this theory.", category: "高中", tag: "" },
+  { word: "comprehensive", phonetic: "/ˌkɒmprɪˈhensɪv/", cn: "adj. 综合的；全面的", example: "We need a comprehensive review of the literature.", category: "高中", tag: "" },
+  { word: "variable", phonetic: "/ˈveəriəbl/", cn: "n. 变量 adj. 可变的", example: "We must control all variables in the experiment.", category: "高中", tag: "" },
+  { word: "criterion", phonetic: "/kraɪˈtɪəriən/", cn: "n. 标准；准则", example: "What criterion did you use to select the samples?", category: "高中", tag: "" },
+  { word: "abstract", phonetic: "/ˈæbstrækt/", cn: "n. 摘要 adj. 抽象的", example: "Please write an abstract for your paper.", category: "高中", tag: "" },
+  { word: "correlation", phonetic: "/ˌkɒrəˈleɪʃn/", cn: "n. 相关性；关联", example: "There is a strong correlation between the two factors.", category: "高中", tag: "" },
+  { word: "negotiate", phonetic: "/nɪˈɡəʊʃieɪt/", cn: "v. 谈判；协商", example: "We need to negotiate the terms of the contract.", category: "高中", tag: "高频" },
+  { word: "collaborate", phonetic: "/kəˈlæbəreɪt/", cn: "v. 合作；协作", example: "Let's collaborate on this project.", category: "高中", tag: "高频" },
+  { word: "revenue", phonetic: "/ˈrevənjuː/", cn: "n. 收入；营收", example: "The company's revenue increased by 20%.", category: "高中", tag: "高频" },
+  { word: "entrepreneur", phonetic: "/ˌɒntrəprəˈnɜː/", cn: "n. 企业家", example: "She is a successful entrepreneur.", category: "高中", tag: "" },
+  { word: "investment", phonetic: "/ɪnˈvestmənt/", cn: "n. 投资", example: "This is a wise investment opportunity.", category: "高中", tag: "" },
+  { word: "portfolio", phonetic: "/pɔːtˈfəʊliəʊ/", cn: "n. 作品集；投资组合", example: "Please show me your design portfolio.", category: "高中", tag: "" },
+  { word: "stakeholder", phonetic: "/ˈsteɪkhəʊldə/", cn: "n. 利益相关者", example: "All stakeholders were consulted before the decision.", category: "高中", tag: "" },
+  { word: "benchmark", phonetic: "/ˈbentʃmɑːk/", cn: "n. 基准 v. 对标", example: "This report sets a new benchmark for the industry.", category: "高中", tag: "" },
+  { word: "delegate", phonetic: "/ˈdelɪɡeɪt/", cn: "v. 委派 n. 代表", example: "A good manager knows how to delegate tasks.", category: "高中", tag: "" },
+  { word: "proposal", phonetic: "/prəˈpəʊzl/", cn: "n. 提议；方案", example: "We submitted a proposal for the new project.", category: "高中", tag: "" },
+  { word: "melancholy", phonetic: "/ˈmelənkɒli/", cn: "n./adj. 忧郁（的）", example: "A sense of melancholy filled the room.", category: "高中", tag: "" },
+  { word: "ecstatic", phonetic: "/ɪkˈstætɪk/", cn: "adj. 狂喜的", example: "She was ecstatic about the good news.", category: "高中", tag: "" },
+  { word: "compassion", phonetic: "/kəmˈpæʃn/", cn: "n. 同情；怜悯", example: "She showed great compassion for the poor.", category: "高中", tag: "" },
+  { word: "frustrated", phonetic: "/frʌˈstreɪtɪd/", cn: "adj. 沮丧的；受挫的", example: "He felt frustrated by the lack of progress.", category: "高中", tag: "" },
+  { word: "overwhelmed", phonetic: "/ˌəʊvəˈwelmd/", cn: "adj. 不知所措的", example: "She was overwhelmed by the response.", category: "高中", tag: "" },
+  { word: "nostalgic", phonetic: "/ˌnɒˈstældʒɪk/", cn: "adj. 怀旧的", example: "The song made him feel nostalgic.", category: "高中", tag: "" },
+  { word: "passionate", phonetic: "/ˈpæʃənət/", cn: "adj. 热情的；充满激情的", example: "She is passionate about teaching.", category: "高中", tag: "" },
+  { word: "biodiversity", phonetic: "/ˌbaɪəʊdaɪˈvɜːsəti/", cn: "n. 生物多样性", example: "Biodiversity is essential for ecosystems.", category: "高中", tag: "" },
+  { word: "erosion", phonetic: "/ɪˈrəʊʒn/", cn: "n. 侵蚀；腐蚀", example: "Soil erosion is a serious environmental problem.", category: "高中", tag: "" },
+  { word: "glacier", phonetic: "/ˈɡlæsiə/", cn: "n. 冰川", example: "The glacier has been retreating for decades.", category: "高中", tag: "" },
+  { word: "precipitation", phonetic: "/prɪˌsɪpɪˈteɪʃn/", cn: "n. 降水；降雨", example: "Annual precipitation varies across the region.", category: "高中", tag: "" },
+  { word: "contaminate", phonetic: "/kənˈtæmɪneɪt/", cn: "v. 污染；弄脏", example: "The river was contaminated by industrial waste.", category: "高中", tag: "" },
+  { word: "extinction", phonetic: "/ɪkˈstɪŋkʃn/", cn: "n. 灭绝；消亡", example: "Many species are facing extinction.", category: "高中", tag: "" },
+  { word: "algorithm", phonetic: "/ˈælɡərɪðəm/", cn: "n. 算法", example: "The algorithm processes data efficiently.", category: "高中", tag: "高频" },
+  { word: "artificial", phonetic: "/ˌɑːtɪˈfɪʃl/", cn: "adj. 人工的；人造的", example: "Artificial intelligence is transforming many industries.", category: "高中", tag: "高频" },
+  { word: "encryption", phonetic: "/ɪnˈkrɪpʃn/", cn: "n. 加密", example: "End-to-end encryption protects user privacy.", category: "高中", tag: "" },
+  { word: "infrastructure", phonetic: "/ˈɪnfrəstrʌktʃə/", cn: "n. 基础设施", example: "We need to upgrade our IT infrastructure.", category: "高中", tag: "" },
+  { word: "automate", phonetic: "/ˈɔːtəmeɪt/", cn: "v. 自动化", example: "We can automate many repetitive tasks.", category: "高中", tag: "" },
+  { word: "malware", phonetic: "/ˈmælweə/", cn: "n. 恶意软件", example: "The malware was detected by the antivirus.", category: "高中", tag: "" },
+  { word: "therapy", phonetic: "/ˈθerəpi/", cn: "n. 治疗；疗法", example: "Physical therapy helped him recover faster.", category: "高中", tag: "" },
+  { word: "diagnosis", phonetic: "/ˌdaɪəɡˈnəʊsɪs/", cn: "n. 诊断", example: "Early diagnosis can save lives.", category: "高中", tag: "" },
+  { word: "chronic", phonetic: "/ˈkrɒnɪk/", cn: "adj. 慢性的；长期的", example: "Chronic diseases require long-term treatment.", category: "高中", tag: "" },
+  { word: "metabolism", phonetic: "/məˈtæbəlɪzəm/", cn: "n. 新陈代谢", example: "A fast metabolism helps maintain a healthy weight.", category: "高中", tag: "" },
+  { word: "prescription", phonetic: "/prɪˈskrɪpʃn/", cn: "n. 处方；药方", example: "The doctor wrote a prescription for antibiotics.", category: "高中", tag: "" },
+  { word: "sedentary", phonetic: "/ˈsedntri/", cn: "adj. 久坐的", example: "A sedentary lifestyle can lead to health problems.", category: "高中", tag: "" },
+  { word: "curriculum", phonetic: "/kəˈrɪkjələm/", cn: "n. 课程；课程体系", example: "The school updated its curriculum this year.", category: "高中", tag: "高频" },
+  { word: "scholarship", phonetic: "/ˈskɒləʃɪp/", cn: "n. 奖学金；学问", example: "She won a full scholarship to the university.", category: "高中", tag: "高频" },
+  { word: "literacy", phonetic: "/ˈlɪtərəsi/", cn: "n. 读写能力；素养", example: "Digital literacy is essential in the modern world.", category: "高中", tag: "" },
+  { word: "tuition", phonetic: "/tjuːˈɪʃn/", cn: "n. 学费；教学", example: "Tuition fees have risen significantly.", category: "高中", tag: "" },
+  { word: "plagiarism", phonetic: "/ˈpleɪdʒərɪzəm/", cn: "n. 抄袭；剽窃", example: "Plagiarism is a serious academic offense.", category: "高中", tag: "" },
+  { word: "mentor", phonetic: "/ˈmentɔː/", cn: "n. 导师 v. 指导", example: "She found a mentor who guided her career.", category: "高中", tag: "" },
+  { word: "proficiency", phonetic: "/prəˈfɪʃənsi/", cn: "n. 熟练；精通", example: "She has high proficiency in three languages.", category: "高中", tag: "" },
+  { word: "expedition", phonetic: "/ˌekspəˈdɪʃn/", cn: "n. 探险；远征", example: "They organized an expedition to the Arctic.", category: "高中", tag: "" },
+  { word: "itinerary", phonetic: "/aɪˈtɪnərəri/", cn: "n. 行程；路线", example: "Our itinerary includes three cities.", category: "高中", tag: "" },
+  { word: "navigable", phonetic: "/ˈnævɪɡəbl/", cn: "adj. 可通航的", example: "The river is navigable for small boats.", category: "高中", tag: "" },
+  { word: "open-source", phonetic: "/ˌəʊpənˈsɔːs/", cn: "adj. 开源的", example: "Linux is the most popular open-source operating system.", category: "高中", tag: "" },
+  { word: "bandwidth", phonetic: "/ˈbændwɪdθ/", cn: "n. 带宽", example: "The video requires high bandwidth to stream.", category: "高中", tag: "" },
+];
+
+// Remove duplicate "deadline" and "grateful"
+const seen = new Set();
+const WORD_DATA = WORDS.filter(w => {
+  if (seen.has(w.word)) return false;
+  seen.add(w.word);
+  return true;
+});
+
+// ---------- Essays ----------
+const ESSAYS = [
+  // ===== 小学 (1-6年级) =====
+  {
+    id: 1,
+    title: "My Favorite Season",
+    titleCn: "我最喜欢的季节",
+    level: "小学",
+    topic: "生活随笔",
+    wordCount: 150,
+    preview: "There are four seasons in a year, but my favorite is autumn. The weather is cool and comfortable...",
+    body: `<p>There are four seasons in a year, but my favorite is autumn. The weather is cool and comfortable, neither too hot nor too cold. The sky is clear and blue, and the air smells fresh.</p>
+<p>In autumn, the leaves on the trees change color. They turn golden, red, and brown. When the wind blows, leaves fall gently to the ground like colorful butterflies. Walking on a path covered with fallen leaves is one of life's simple pleasures.</p>
+<p>Autumn is also a harvest season. Farmers collect crops they have grown throughout the year. Markets are filled with fresh fruits like apples, pears, and persimmons. I love eating fresh fruit in autumn.</p>
+<p>During the Mid-Autumn Festival, families get together to enjoy the full moon and eat mooncakes. It is a time for reunion and gratitude. I always look forward to this special holiday.</p>
+<p>Autumn teaches me to appreciate beauty in change and to be grateful for what we have. That is why it will always be my favorite season.</p>`,
+    vocab: [
+      { word: "comfortable", meaning: "舒适的" },
+      { word: "golden", meaning: "金色的" },
+      { word: "harvest", meaning: "收获" },
+      { word: "reunion", meaning: "团聚" },
+      { word: "gratitude", meaning: "感恩" },
+      { word: "appreciate", meaning: "欣赏；感激" },
+    ]
+  },
+  {
+    id: 2,
+    title: "My Best Friend",
+    titleCn: "我最好的朋友",
+    level: "小学",
+    topic: "友谊",
+    wordCount: 160,
+    preview: "My best friend is Lily. She has long black hair and big bright eyes. We are in the same class...",
+    body: `<p>My best friend is Lily. She has long black hair and big bright eyes. We are in the same class and we sit next to each other. She is very kind and always helps me with my homework.</p>
+<p>We like to do many things together. After school, we often play badminton on the playground. On weekends, we sometimes go to the park or ride bicycles around the neighborhood. Lily is good at drawing, and she often teaches me how to draw beautiful pictures.</p>
+<p>One day, I forgot to bring my lunch to school. I was very hungry and didn't know what to do. Lily saw this and shared her sandwich with me. She said, "Friends should help each other." I was very touched.</p>
+<p>On my birthday, Lily made a handmade card for me. It had a beautiful flower on the front and a sweet message inside. I kept that card on my desk for a long time.</p>
+<p>I am very lucky to have such a good friend. I hope we can be friends forever and always share happy moments together.</p>`,
+    vocab: [
+      { word: "neighborhood", meaning: "附近；街区" },
+      { word: "badminton", meaning: "羽毛球" },
+      { word: "sandwich", meaning: "三明治" },
+      { word: "touched", meaning: "感动的" },
+      { word: "handmade", meaning: "手工制作的" },
+      { word: "lucky", meaning: "幸运的" },
+    ]
+  },
+  {
+    id: 3,
+    title: "A Day at the Zoo",
+    titleCn: "动物园的一天",
+    level: "小学",
+    topic: "动物世界",
+    wordCount: 140,
+    preview: "Last Sunday, my parents took me to the zoo. I was so excited because it was my first time...",
+    body: `<p>Last Sunday, my parents took me to the zoo. I was so excited because it was my first time visiting a real zoo. The weather was sunny and warm, perfect for an outdoor trip.</p>
+<p>First, we went to see the monkeys. They were very playful, jumping from branch to branch. One little monkey sat on its mother's back and looked at us curiously. Then we visited the elephants. They were much bigger than I imagined! The baby elephant was drinking water with its trunk, which was really cute.</p>
+<p>My favorite part was the panda house. There were three pandas eating bamboo. They sat on the ground and held the bamboo with their paws, looking so relaxed and happy. I took many photos of them.</p>
+<p>We also saw giraffes, zebras, tigers, and peacocks. The peacock opened its beautiful tail feathers, and everyone cheered.</p>
+<p>Before leaving, I bought a small toy panda at the gift shop. I named it "Bamboo." That day was wonderful, and I learned that animals are our friends. We should protect them and their homes.</p>`,
+    vocab: [
+      { word: "playful", meaning: "爱玩耍的" },
+      { word: "curiously", meaning: "好奇地" },
+      { word: "trunk", meaning: "象鼻" },
+      { word: "bamboo", meaning: "竹子" },
+      { word: "peacock", meaning: "孔雀" },
+      { word: "protect", meaning: "保护" },
+    ]
+  },
+  // ===== 初中 (7-9年级) =====
+  {
+    id: 4,
+    title: "The Power of Reading",
+    titleCn: "阅读的力量",
+    level: "初中",
+    topic: "个人成长",
+    wordCount: 180,
+    preview: "Reading is one of the most valuable habits a person can develop. It opens doors to new worlds...",
+    body: `<p>Reading is one of the most valuable habits a person can develop. It opens doors to new worlds, expands our knowledge, and helps us understand different perspectives.</p>
+<p>When we read, we exercise our brains. Studies show that regular reading can improve memory, increase focus, and even reduce stress. Unlike watching television, reading requires active engagement, which strengthens neural connections.</p>
+<p>Moreover, reading builds empathy. When we read stories about people from different cultures and backgrounds, we learn to see the world through their eyes. This understanding makes us more compassionate and open-minded individuals.</p>
+<p>In today's digital age, it is more important than ever to maintain a reading habit. While technology offers many benefits, it also brings distractions. Setting aside time each day for reading — even just twenty minutes — can make a significant difference in our personal growth and well-being.</p>
+<p>In conclusion, reading is not just a pastime; it is a powerful tool for self-improvement. As the saying goes, "A reader lives a thousand lives before he dies."</p>`,
+    vocab: [
+      { word: "valuable", meaning: "有价值的" },
+      { word: "perspective", meaning: "视角；观点" },
+      { word: "neural", meaning: "神经的" },
+      { word: "empathy", meaning: "同理心" },
+      { word: "compassionate", meaning: "有同情心的" },
+      { word: "distraction", meaning: "分心；干扰" },
+    ]
+  },
+  {
+    id: 5,
+    title: "The Importance of Teamwork",
+    titleCn: "团队合作的重要性",
+    level: "初中",
+    topic: "团队合作",
+    wordCount: 200,
+    preview: "In school and in life, teamwork plays a crucial role in achieving success. No one can accomplish...",
+    body: `<p>In school and in life, teamwork plays a crucial role in achieving success. No one can accomplish great things entirely on their own. Whether it is a school project, a sports game, or a community event, working together brings out the best in everyone.</p>
+<p>One of the greatest benefits of teamwork is that it combines different strengths. Each person has unique skills and talents. When we collaborate, we can divide tasks based on what each person does best, making the work more efficient and the results more impressive.</p>
+<p>Teamwork also teaches us important social skills. We learn to communicate clearly, listen to others' opinions, and resolve conflicts peacefully. These are abilities that will serve us well throughout our lives, both in our careers and personal relationships.</p>
+<p>However, effective teamwork is not always easy. It requires patience, compromise, and mutual respect. Sometimes we may disagree with our teammates, but learning to find common ground is part of the process. A good team leader listens to everyone and encourages participation from all members.</p>
+<p>In conclusion, teamwork is not just about getting things done faster — it is about growing together, learning from each other, and achieving something greater than what any individual could achieve alone. As the saying goes, "Talent wins games, but teamwork wins championships."</p>`,
+    vocab: [
+      { word: "accomplish", meaning: "完成；实现" },
+      { word: "collaborate", meaning: "合作" },
+      { word: "efficient", meaning: "高效的" },
+      { word: "compromise", meaning: "妥协；折中" },
+      { word: "mutual", meaning: "相互的" },
+      { word: "participation", meaning: "参与" },
+      { word: "championship", meaning: "冠军" },
+    ]
+  },
+  {
+    id: 6,
+    title: "My Hometown",
+    titleCn: "我的家乡",
+    level: "初中",
+    topic: "家乡文化",
+    wordCount: 190,
+    preview: "My hometown is a small but beautiful city surrounded by mountains and rivers. It has a rich history...",
+    body: `<p>My hometown is a small but beautiful city surrounded by mountains and rivers. It has a rich history that dates back over a thousand years, and the local people take great pride in their cultural heritage.</p>
+<p>The city is famous for its traditional food. Every morning, the streets are filled with the aroma of freshly made noodles and steamed buns. During festivals, families gather to make dumplings together, a tradition that has been passed down for generations.</p>
+<p>What I love most about my hometown is the sense of community. Neighbors know each other by name and often help one another. During the Spring Festival, the entire neighborhood decorates the streets with red lanterns and couplets, creating a warm and festive atmosphere.</p>
+<p>In recent years, the city has developed rapidly. New parks, libraries, and shopping centers have been built, making life more convenient. However, the old town has been carefully preserved, with its narrow alleys and traditional architecture offering a glimpse into the past.</p>
+<p>No matter where I go, I will always carry my hometown in my heart. It is the place that shaped who I am, and I am grateful for every moment I spent there.</p>`,
+    vocab: [
+      { word: "heritage", meaning: "遗产；传统" },
+      { word: "aroma", meaning: "香气" },
+      { word: "generation", meaning: "一代人" },
+      { word: "community", meaning: "社区" },
+      { word: "festive", meaning: "节日的；欢乐的" },
+      { word: "preserve", meaning: "保护；保存" },
+      { word: "architecture", meaning: "建筑" },
+    ]
+  },
+  // ===== 高中 (1-3年级) =====
+  {
+    id: 7,
+    title: "Climate Change: A Call to Action",
+    titleCn: "气候变化：行动的呼唤",
+    level: "高中",
+    topic: "环境保护",
+    wordCount: 260,
+    preview: "Climate change is no longer a distant threat — it is a present reality that affects every corner of our planet...",
+    body: `<p>Climate change is no longer a distant threat — it is a present reality that affects every corner of our planet. Rising temperatures, melting ice caps, and increasingly severe weather events are clear indicators that immediate action is required.</p>
+<p>The scientific consensus is overwhelming: human activities, particularly the burning of fossil fuels and deforestation, are the primary drivers of global warming. Carbon dioxide levels in the atmosphere have reached unprecedented heights, trapping heat and disrupting delicate ecological balances.</p>
+<p>The consequences are far-reaching. Coastal cities face the risk of flooding as sea levels continue to rise. Agricultural patterns are shifting, threatening food security for millions. Biodiversity is declining at an alarming rate, with countless species facing extinction.</p>
+<p>However, there is reason for hope. Renewable energy sources such as solar and wind power are becoming increasingly affordable and efficient. Governments around the world are implementing policies to reduce carbon emissions. Individuals can also make a difference by reducing waste, conserving energy, and supporting sustainable businesses.</p>
+<p>Ultimately, addressing climate change requires collective action at every level — from international agreements to personal lifestyle changes. The time for hesitation has passed; the time for decisive action is now. Future generations will judge us not by what we knew, but by what we did with that knowledge.</p>`,
+    vocab: [
+      { word: "consensus", meaning: "共识" },
+      { word: "fossil fuels", meaning: "化石燃料" },
+      { word: "deforestation", meaning: "砍伐森林" },
+      { word: "unprecedented", meaning: "史无前例的" },
+      { word: "far-reaching", meaning: "深远的" },
+      { word: "biodiversity", meaning: "生物多样性" },
+      { word: "renewable", meaning: "可再生的" },
+      { word: "decisive", meaning: "果断的" },
+    ]
+  },
+  {
+    id: 8,
+    title: "The Art of Effective Communication",
+    titleCn: "有效沟通的艺术",
+    level: "高中",
+    topic: "人际交往",
+    wordCount: 240,
+    preview: "Communication is the bridge that connects people. Whether in personal relationships or professional settings...",
+    body: `<p>Communication is the bridge that connects people. Whether in personal relationships or professional settings, the ability to communicate effectively is one of the most essential skills one can possess.</p>
+<p>Effective communication goes beyond simply exchanging words. It involves active listening, understanding non-verbal cues, and expressing ideas with clarity and empathy. When we truly listen to others, we create an environment of trust and mutual respect.</p>
+<p>One common barrier to effective communication is the assumption that others think the way we do. Each person brings their own experiences, values, and perspectives to a conversation. Recognizing and respecting these differences is crucial for meaningful dialogue.</p>
+<p>In the workplace, clear communication can prevent misunderstandings, boost productivity, and foster collaboration. Leaders who communicate transparently inspire confidence and loyalty among their teams. Conversely, poor communication can lead to confusion, conflict, and missed opportunities.</p>
+<p>In our digital age, communication has taken on new forms — emails, instant messages, video calls. While these tools offer convenience, they also present challenges. The absence of face-to-face interaction can lead to misinterpretation. It is important to choose the right medium for the right message and to always prioritize clarity over brevity.</p>
+<p>In summary, mastering the art of communication is a lifelong journey. It requires patience, practice, and a genuine interest in understanding others. Those who invest in this skill will find it enriches every aspect of their lives.</p>`,
+    vocab: [
+      { word: "non-verbal", meaning: "非语言的" },
+      { word: "empathy", meaning: "同理心" },
+      { word: "transparently", meaning: "透明地" },
+      { word: "misinterpretation", meaning: "误解" },
+      { word: "brevity", meaning: "简洁" },
+      { word: "foster", meaning: "促进；培养" },
+      { word: "conversely", meaning: "相反地" },
+    ]
+  },
+  {
+    id: 9,
+    title: "Technology and the Future of Education",
+    titleCn: "技术与教育的未来",
+    level: "高中",
+    topic: "科技教育",
+    wordCount: 300,
+    preview: "The intersection of technology and education represents one of the most transformative developments of the 21st century...",
+    body: `<p>The intersection of technology and education represents one of the most transformative developments of the 21st century. From artificial intelligence to virtual reality, technological innovations are reshaping how knowledge is delivered, accessed, and absorbed.</p>
+<p>Traditional education models, characterized by one-size-fits-all lectures and standardized testing, are gradually giving way to personalized learning experiences. Adaptive learning platforms use algorithms to identify individual strengths and weaknesses, tailoring content to meet each student's unique needs. This paradigm shift not only enhances learning outcomes but also fosters greater student engagement and motivation.</p>
+<p>Online education has democratized access to knowledge. Students in remote areas can now attend lectures from world-renowned universities. Massive Open Online Courses (MOOCs) have made higher education accessible to millions who would otherwise be excluded. However, this digital divide also highlights existing inequalities — not everyone has reliable internet access or the devices needed for online learning.</p>
+<p>Virtual and augmented reality offer immersive learning experiences that were once unimaginable. Medical students can practice surgeries in virtual environments. History students can walk through ancient civilizations. These technologies transform abstract concepts into tangible experiences, making learning more impactful and memorable.</p>
+<p>Nevertheless, technology cannot replace the human element in education. Skilled teachers remain indispensable — they inspire, mentor, and provide the emotional support that no machine can replicate. The most effective educational models combine technological innovation with human wisdom.</p>
+<p>Looking ahead, the challenge lies in harnessing technology's potential while ensuring equitable access. Education is fundamentally a human endeavor, and technology should serve as a tool to amplify — not replace — the irreplaceable connection between teacher and student.</p>`,
+    vocab: [
+      { word: "intersection", meaning: "交叉点" },
+      { word: "transformative", meaning: "变革性的" },
+      { word: "paradigm", meaning: "范式" },
+      { word: "democratized", meaning: "民主化；普及" },
+      { word: "immersive", meaning: "沉浸式的" },
+      { word: "indispensable", meaning: "不可或缺的" },
+      { word: "harnessing", meaning: "利用" },
+      { word: "equitable", meaning: "公平的" },
+      { word: "amplify", meaning: "放大；增强" },
+    ]
+  },
+];
+
+/* ================================================================
+   APP STATE
+   ================================================================ */
+let currentCategory = '全部';
+let challengeMode = 'easy';
+let quizGrade = '小学';
+let quizQuestions = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizAnswered = false;
+
+/* ================================================================
+   NAVIGATION
+   ================================================================ */
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+  // Reset challenge page
+  if (page === 'challenge') resetChallenge();
+  if (page === 'essay') resetEssay();
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+/* ================================================================
+   WORD LIBRARY
+   ================================================================ */
+const CATEGORY_LABELS = { "小学": "小学 1-6年级", "初中": "初中 7-9年级", "高中": "高中 1-3年级" };
+
+function getCategories() {
+  const cats = new Set(WORD_DATA.map(w => w.category));
+  return ['全部', ...cats];
+}
+
+function renderStats() {
+  const primary = WORD_DATA.filter(w => w.category === '小学').length;
+  const middle = WORD_DATA.filter(w => w.category === '初中').length;
+  const advanced = WORD_DATA.filter(w => w.category === '高中').length;
+  const tagged = WORD_DATA.filter(w => w.tag).length;
+  const html = `
+    <div class="card stat-card"><div class="stat-num">${WORD_DATA.length}</div><div class="stat-label">总词汇量</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:#10B981">${primary}</div><div class="stat-label">小学</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:#F59E0B">${middle}</div><div class="stat-label">初中</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:#EF4444">${advanced}</div><div class="stat-label">高中</div></div>
+    <div class="card stat-card"><div class="stat-num" style="color:#F59E0B">${tagged}</div><div class="stat-label">高频词汇</div></div>
+    <div class="card stat-card"><div class="stat-num" id="filteredCount">${WORD_DATA.length}</div><div class="stat-label">当前显示</div></div>
+  `;
+  document.getElementById('wordStats').innerHTML = html;
+}
+
+function renderCategories() {
+  const cats = getCategories();
+  document.getElementById('categoryTabs').innerHTML = cats.map(c => {
+    const label = CATEGORY_LABELS[c] || c;
+    const count = c === '全部' ? WORD_DATA.length : WORD_DATA.filter(w => w.category === c).length;
+    return `<div class="category-tab${c === currentCategory ? ' active' : ''}" onclick="selectCategory('${c}')">${label}<span class="cat-count">${count}</span></div>`;
+  }).join('');
+}
+
+function selectCategory(cat) {
+  currentCategory = cat;
+  renderCategories();
+  filterWords();
+}
+
+function filterWords() {
+  const query = document.getElementById('wordSearch').value.toLowerCase().trim();
+  let filtered = WORD_DATA;
+  if (currentCategory !== '全部') filtered = filtered.filter(w => w.category === currentCategory);
+  if (query) filtered = filtered.filter(w =>
+    w.word.toLowerCase().includes(query) || w.cn.includes(query)
+  );
+  renderWords(filtered);
+  const el = document.getElementById('filteredCount');
+  if (el) el.textContent = filtered.length;
+}
+
+function renderWords(words) {
+  if (words.length === 0) {
+    document.getElementById('wordGrid').innerHTML =
+      '<div style="text-align:center;padding:48px;color:var(--text-light);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);">没有找到匹配的单词</div>';
+    return;
+  }
+  const gradeColors = { '小学': '#10B981', '初中': '#F59E0B', '高中': '#EF4444' };
+  const gradeLabels = { '小学': '初级', '初中': '中级', '高中': '高级' };
+  const header = `<div class="word-grid-header"><span>#</span><span>单词</span><span class="hide-mobile">音标</span><span>释义</span><span>等级</span></div>`;
+  const rows = words.map((w, i) => {
+    const gc = gradeColors[w.category] || '#94A3B8';
+    const gl = gradeLabels[w.category] || '';
+    return `
+    <div class="word-card">
+      <div class="word-idx">${i + 1}</div>
+      <div class="word-en">${w.word}</div>
+      <div class="word-phonetic hide-mobile">${w.phonetic}</div>
+      <div class="word-cn">${w.cn}</div>
+      <span class="word-tag" style="background:${gc}15;color:${gc};border:1px solid ${gc}30">${gl}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('wordGrid').innerHTML = header + rows;
+}
+
+/* ================================================================
+   CHALLENGE
+   ================================================================ */
+function selectMode(mode) {
+  challengeMode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`.mode-card.${mode}`).classList.add('selected');
+}
+
+function selectQuizGrade(grade) {
+  quizGrade = grade;
+  document.querySelectorAll('#quizGradeTabs .grade-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`#quizGradeTabs .grade-tab[data-grade="${grade}"]`).classList.add('active');
+}
+
+function resetChallenge() {
+  document.getElementById('challengeSetup').style.display = '';
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultArea').style.display = 'none';
+  quizIndex = 0;
+  quizCorrect = 0;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startChallenge() {
+  const gradePool = WORD_DATA.filter(w => w.category === quizGrade);
+  const pool = shuffle(gradePool);
+  const count = Math.min(10, pool.length);
+  quizQuestions = pool.slice(0, count).map(w => {
+    if (challengeMode === 'easy') {
+      const wrongPool = gradePool.filter(x => x.word !== w.word);
+      const wrongs = shuffle(wrongPool).slice(0, 3).map(x => x.cn);
+      const options = shuffle([w.cn, ...wrongs]);
+      return { word: w.word, phonetic: w.phonetic, question: w.word, correct: w.cn, options, prompt: '请选择正确的中文释义' };
+    } else {
+      const wrongPool = gradePool.filter(x => x.word !== w.word);
+      const wrongs = shuffle(wrongPool).slice(0, 3).map(x => x.word);
+      const options = shuffle([w.word, ...wrongs]);
+      return { word: w.word, phonetic: w.phonetic, question: w.cn, correct: w.word, options, prompt: '请选择正确的英文单词' };
+    }
+  });
+  quizIndex = 0;
+  quizCorrect = 0;
+  document.getElementById('challengeSetup').style.display = 'none';
+  document.getElementById('resultArea').style.display = 'none';
+  document.getElementById('quizArea').style.display = '';
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = quizQuestions[quizIndex];
+  const total = quizQuestions.length;
+  document.getElementById('progressFill').style.width = `${((quizIndex) / total) * 100}%`;
+  document.getElementById('progressText').textContent = `${quizIndex} / ${total}`;
+  quizAnswered = false;
+
+  document.getElementById('quizCard').innerHTML = `
+    <div class="quiz-word">${q.question}</div>
+    <div class="quiz-phonetic">${q.phonetic}</div>
+    <div class="quiz-hint">${q.prompt}</div>
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => `
+        <div class="quiz-option" onclick="answerQuiz(this, '${opt.replace(/'/g, "\\'")}')">${opt}</div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function answerQuiz(el, answer) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIndex];
+  const isCorrect = answer === q.correct;
+  if (isCorrect) quizCorrect++;
+
+  // Highlight
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.classList.add('disabled');
+    if (opt.textContent.trim() === q.correct) opt.classList.add('correct');
+    else if (opt === el && !isCorrect) opt.classList.add('wrong');
+  });
+
+  // Next after delay
+  setTimeout(() => {
+    quizIndex++;
+    if (quizIndex >= quizQuestions.length) {
+      showResult();
+    } else {
+      renderQuiz();
+    }
+  }, 1200);
+}
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultArea').style.display = '';
+  const total = quizQuestions.length;
+  const pct = Math.round((quizCorrect / total) * 100);
+  let icon = '&#127881;';
+  let msg = '太棒了！完美通关！';
+  if (pct < 60) { icon = '&#128170;'; msg = '继续加油，下次一定行！'; }
+  else if (pct < 80) { icon = '&#128077;'; msg = '不错哦，再接再厉！'; }
+  else if (pct < 100) { icon = '&#127775;'; msg = '非常优秀！接近完美！'; }
+
+  document.getElementById('resultContent').innerHTML = `
+    <div class="result-icon">${icon}</div>
+    <div class="result-score">${pct}分</div>
+    <div class="result-label">${msg}</div>
+    <div class="result-details">
+      <div class="result-detail correct"><div class="num">${quizCorrect}</div><div class="label">正确</div></div>
+      <div class="result-detail wrong"><div class="num">${total - quizCorrect}</div><div class="label">错误</div></div>
+      <div class="result-detail"><div class="num">${total}</div><div class="label">总题数</div></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="resetChallenge()">&#128260; 再来一次</button>
+      <button class="btn btn-outline" onclick="switchPage('library')">&#128214; 去背单词</button>
+    </div>
+  `;
+}
+
+/* ================================================================
+   ESSAY
+   ================================================================ */
+function resetEssay() {
+  document.getElementById('essayList').style.display = '';
+  document.getElementById('essayDetail').style.display = 'none';
+  renderEssayList();
+}
+
+let essayGrade = '全部';
+
+function selectEssayGrade(grade) {
+  essayGrade = grade;
+  document.querySelectorAll('#essayGradeTabs .grade-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`#essayGradeTabs .grade-tab[data-grade="${grade}"]`).classList.add('active');
+  renderEssayList();
+}
+
+function getLevelColor(level) {
+  if (level === '小学') return '#10B981';
+  if (level === '初中') return '#F59E0B';
+  if (level === '高中') return '#EF4444';
+  return '#64748B';
+}
+
+function renderEssayList() {
+  const filtered = essayGrade === '全部' ? ESSAYS : ESSAYS.filter(e => e.level === essayGrade);
+  if (filtered.length === 0) {
+    document.getElementById('essayList').innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-secondary);">暂无该年级的作文</div>';
+    return;
+  }
+  document.getElementById('essayList').innerHTML = filtered.map(e => {
+    const lc = getLevelColor(e.level);
+    return `
+    <div class="card essay-card" onclick="openEssay(${e.id})">
+      <div class="essay-meta">
+        <span class="essay-level" style="background:${lc}15;color:${lc};border:1px solid ${lc}30">${e.level}</span>
+        <span class="essay-topic">${e.topic}</span>
+      </div>
+      <div class="essay-title">${e.title}</div>
+      <div class="essay-preview">${e.preview}</div>
+      <div class="essay-words">${e.wordCount} words &middot; ${e.titleCn}</div>
+    </div>`;
+  }).join('');
+}
+
+function openEssay(id) {
+  const e = ESSAYS.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('essayList').style.display = 'none';
+  const detail = document.getElementById('essayDetail');
+  detail.style.display = '';
+  const lc = getLevelColor(e.level);
+  detail.innerHTML = `
+    <button class="back-btn" onclick="resetEssay()">&#8592; 返回作文列表</button>
+    <div class="essay-detail-header">
+      <div class="essay-meta">
+        <span class="essay-level" style="background:${lc}15;color:${lc};border:1px solid ${lc}30">${e.level}</span>
+        <span class="essay-topic">${e.topic}</span>
+        <span class="essay-topic">${e.wordCount} words</span>
+      </div>
+      <div class="essay-detail-title">${e.title}</div>
+      <div style="color:var(--text-secondary);font-size:0.9rem;">${e.titleCn}</div>
+    </div>
+    <div class="essay-detail-body">${e.body}</div>
+    <div class="essay-vocab-list">
+      <h3>&#128218; 重点词汇</h3>
+      <div class="vocab-grid">
+        ${e.vocab.map(v => `
+          <div class="vocab-item">
+            <div class="v-word">${v.word}</div>
+            <div class="v-meaning">${v.meaning}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+function init() {
+  renderStats();
+  renderCategories();
+  filterWords();
+  renderEssayList();
+  // Set quiz grade counts
+  ['小学', '初中', '高中'].forEach(g => {
+    const el = document.getElementById('quizCount-' + g);
+    if (el) el.textContent = WORD_DATA.filter(w => w.category === g).length + '词';
+  });
+}
+
+init();
+</script>
+</body>
+</html>
